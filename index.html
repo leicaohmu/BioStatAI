@@ -1,0 +1,86 @@
+
+html_content = '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioStatAI · 生物统计学交互演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body { font-family: \'Inter\', system-ui, sans-serif; }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- 顶部 Hero -->
+    <header class="gradient-bg text-white py-20 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-block bg-blue-500 bg-opacity-20 border border-blue-400 border-opacity-30 rounded-full px-4 py-1 text-blue-300 text-sm font-semibold mb-6 tracking-widest uppercase">
+                Interactive · 交互式学习
+            </div>
+            <h1 class="text-5xl font-black mb-4 tracking-tight">BioStat<span class="text-blue-400">AI</span></h1>
+            <p class="text-xl text-slate-300 font-medium mb-2">生物统计学交互演示工具集</p>
+            <p class="text-slate-400 text-base">通过可视化与交互操作，直观理解统计学核心概念</p>
+        </div>
+    </header>
+
+    <!-- 工具卡片区 -->
+    <main class="max-w-5xl mx-auto px-6 py-16">
+        <h2 class="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mb-8 text-center">— 演示工具 —</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 符号检验 -->
+            <a href="./sign-test/" class="card-hover bg-white rounded-2xl p-6 border border-slate-100 shadow-md block no-underline">
+                <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 text-2xl">🔢</div>
+                <div class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-2">非参数检验</div>
+                <h3 class="text-xl font-black text-slate-900 mb-2">符号检验</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Sign Test · 通过正负号分布，直观理解配对数据的显著性检验原理</p>
+                <div class="mt-4 flex items-center text-emerald-600 text-sm font-bold">
+                    开始演示 <span class="ml-1">→</span>
+                </div>
+            </a>
+
+            <!-- 占位卡片 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-200 shadow-sm opacity-50">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-4 text-2xl">📊</div>
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">参数检验</div>
+                <h3 class="text-xl font-black text-slate-300 mb-2">t 检验</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">即将上线 · Coming Soon</p>
+            </div>
+
+            <!-- 占位卡片 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-dashed border-slate-200 shadow-sm opacity-50">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center mb-4 text-2xl">📈</div>
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">方差分析</div>
+                <h3 class="text-xl font-black text-slate-300 mb-2">ANOVA</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">即将上线 · Coming Soon</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="text-center py-10 text-slate-400 text-sm border-t border-slate-100">
+        <p>BioStatAI · 生物统计学交互演示工具集</p>
+        <p class="mt-1 text-slate-300">Powered by GitHub + 帽子云</p>
+    </footer>
+
+</body>
+</html>'''
+
+with open('/home/user/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("首页生成成功！")
